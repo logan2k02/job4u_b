@@ -225,9 +225,9 @@ public class AuthServiceTests {
 
         underTest.sendVerificationEmail(testingEmail);
 
-        BadRequestException ex = assertThrows(BadRequestException.class, () -> {
-            underTest.companyVerifyEmail(new VerifyEmailRequestDto(testingEmail, ""));
-        });
+        BadRequestException ex = assertThrows(BadRequestException.class, () ->
+                underTest.companyVerifyEmail(new VerifyEmailRequestDto(testingEmail, ""))
+        );
 
         assertEquals("invalid_token", ex.getErrorCode());
 
